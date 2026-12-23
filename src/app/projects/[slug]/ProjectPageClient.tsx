@@ -171,7 +171,7 @@ function GallerySection({
                 src={item.src}
                 alt={itemAlt(item, title, `view ${key + 1}`)}
                 sizes="(max-width: 768px) calc(100vw - 4rem), calc(100vw - 7rem)"
-                aspect="3/2"
+                aspect={item.aspect ?? "3/2"}
               />
               {item.caption && (
                 <p className="mt-6 text-[15px] leading-relaxed text-foreground/50 max-w-prose">{item.caption}</p>
@@ -315,7 +315,57 @@ export default function ProjectPageClient({ project }: { project: Project }) {
 
 
   return (
-    <div className="bg-[#faf9f7] min-h-screen">
+    <>
+    {project.framed && (
+      /* Desktop-only single screen: low-resolution renders side by side, no scrolling */
+      <div className="hidden md:flex h-dvh flex-col gap-6 overflow-hidden bg-[#faf9f7] px-14 py-7">
+        <div className="flex items-center justify-between gap-6">
+          <h1 className="font-display text-3xl font-medium leading-tight">{project.title}</h1>
+          <button
+            onClick={openMenu}
+            className="bg-black/75 hover:bg-black/90 transition-colors text-white text-[11px] tracking-[0.18em] uppercase px-5 py-2.5 rounded-full"
+          >
+            Menu
+          </button>
+        </div>
+
+        <div className="flex min-h-0 flex-1 items-center justify-center gap-6 [container-type:size]">
+          {galleryImages.map((image, i) => {
+            const aspect = image.aspect ?? "3/2";
+            const [w, h] = aspect.split("/").map(Number);
+            const total = galleryImages.reduce((sum, g) => {
+              const [gw, gh] = (g.aspect ?? "3/2").split("/").map(Number);
+              return sum + gw / gh;
+            }, 0);
+            return (
+              <div
+                key={image.src}
+                className="relative shrink-0"
+                style={{ aspectRatio: aspect, height: `min(100cqh, calc((100cqw - 1.5rem) / ${total}))` }}
+              >
+                <Image src={image.src} alt={`${project.title} — view ${i + 1} of ${galleryImages.length}`} fill unoptimized priority sizes={`${Math.round((100 * w) / h / total)}vw`} className="object-cover" />
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex items-end justify-between gap-10 border-t border-foreground/10 pt-5">
+          <div className="max-w-3xl">
+            <p className="text-[11px] tracking-[0.18em] uppercase text-foreground/40 mb-2">
+              {[project.index, project.location, project.size, project.category].filter((v) => v !== "—").join(" · ")}
+            </p>
+            <p className="text-[13px] leading-relaxed text-foreground/60">{desc.join(" ")}</p>
+          </div>
+          <nav className="flex shrink-0 gap-7 text-[11px] tracking-[0.18em] uppercase text-foreground/50">
+            <button onClick={() => prev && navigate(`/projects/${prev.slug}`)} disabled={!prev} className="hover:text-foreground disabled:opacity-25">← Previous</button>
+            <button onClick={() => navigate("/projects")} className="hover:text-foreground">All Projects</button>
+            <button onClick={() => next && navigate(`/projects/${next.slug}`)} disabled={!next} className="hover:text-foreground disabled:opacity-25">Next →</button>
+          </nav>
+        </div>
+      </div>
+    )}
+
+    <div className={`bg-[#faf9f7] min-h-screen${project.framed ? " md:hidden" : ""}`}>
       <ScrollProgress />
 
       {/* ── Hero ──────────────────────────────────────────────────── */}
@@ -433,5 +483,6 @@ export default function ProjectPageClient({ project }: { project: Project }) {
         </div>
       </div>
     </div>
+    </>
   );
 }

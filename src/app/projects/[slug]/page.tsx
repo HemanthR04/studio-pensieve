@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImage = project.cover ?? project.hero ?? "/og-default.jpg";
   return {
     title: `${project.title} | Studio Pensieve`,
-    description: `${project.category} project by Studio Pensieve — ${project.location}, ${project.year}.`,
+    description: `${project.category} project by Studio Pensieve — ${[project.location, project.year].filter((v) => v !== "—").join(", ")}.`,
     openGraph: {
       title: `${project.title} | Studio Pensieve`,
-      description: `${project.category} project by Studio Pensieve — ${project.location}, ${project.year}.`,
+      description: `${project.category} project by Studio Pensieve — ${[project.location, project.year].filter((v) => v !== "—").join(", ")}.`,
       images: [{ url: ogImage, alt: project.title }],
     },
     twitter: {

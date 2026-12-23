@@ -9,6 +9,7 @@ export type ProjectImage = {
   captionAlign?: "top" | "center" | "bottom";
   pairedCaption?: string[];      // paragraphs shown below the group
   layout?: "duo" | "quad" | "trio"; // grouping layout (default: duo)
+  aspect?: string;              // solo landscape: CSS aspect-ratio override (default 3/2), to avoid cropping
 };
 
 export type ProjectCredit = {
@@ -37,6 +38,7 @@ export type Project = {
   heroOriginMobile?: string;   // transform-origin paired with heroZoomMobile, e.g. "center bottom"
   heroAspect?: string;         // CSS aspect-ratio for the hero container (e.g. "4/3"); omit for full-viewport h-dvh
   blur?: string;
+  framed?: boolean;            // low-resolution renders: desktop shows one non-scrolling screen with the images side by side
   description?: string[];     // paragraphs
   credits?: ProjectCredit[];
   images?: ProjectImage[];
@@ -92,6 +94,26 @@ function imgVilla1(filename: string): string {
 
 function imgEstate(filename: string): string {
   return `/Projects/Estate%20Retreat/${encodeURIComponent(filename)}`;
+}
+
+function imgBidadi(filename: string): string {
+  return `/Projects/Bidadi%20Residence/${encodeURIComponent(filename)}`;
+}
+
+function imgShiftMarathahalli(filename: string): string {
+  return `/Projects/Shift%20Lounge%20Marathahalli/${encodeURIComponent(filename)}`;
+}
+
+function imgShiftElectronicCity(filename: string): string {
+  return `/Projects/Shift%20Lounge%20Electronic%20City/${encodeURIComponent(filename)}`;
+}
+
+function imgKoramangala(filename: string): string {
+  return `/Projects/Koramangala%20F%26B/${encodeURIComponent(filename)}`;
+}
+
+function imgHemnil(filename: string): string {
+  return `/Projects/Hemnil%20Tiles%20Studio/${encodeURIComponent(filename)}`;
 }
 
 export const projects: Project[] = [
@@ -632,6 +654,146 @@ export const projects: Project[] = [
       { src: imgUber("10.jpg"), orientation: "portrait" },
       { src: imgUber("11.jpg"), orientation: "portrait" },
       { src: imgUber("9.jpg"),  orientation: "portrait" },
+    ],
+  },
+  {
+    slug: "bidadi-residence",
+    index: "14",
+    title: "Bidadi Residence",
+    category: "Architecture",
+    location: "Bidadi, Karnataka",
+    year: "—",
+    size: "3,500 sq ft",
+    aspect: "landscape",
+    bg: "bg-amber-50",
+    color: "#fffbeb",
+
+    cover: imgBidadi("1.jpg"),
+    hero:  imgBidadi("1.jpg"),
+
+    description: [
+      "A 3,500 sq.ft. residence in Bidadi, Karnataka, composed as stacked white volumes under flat, overhanging roofs lined in timber.",
+      "Deep balconies, planters and vertical wooden screens break down the street elevation, while a dark stone compound wall and timber gate give the house a grounded edge.",
+    ],
+
+    images: [
+      { src: imgBidadi("1.jpg"), orientation: "landscape", aspect: "1876/838" },
+      { src: imgBidadi("2.jpg"), orientation: "landscape", aspect: "1877/838" },
+    ],
+  },
+  {
+    slug: "shift-lounge-marathahalli",
+    index: "15",
+    title: "Shift Lounge, Marathahalli",
+    category: "Interiors",
+    location: "Bengaluru",
+    year: "—",
+    size: "8,000 sq ft",
+    aspect: "landscape",
+    bg: "bg-orange-50",
+    color: "#fff7ed",
+
+    cover: imgShiftMarathahalli("1.jpg"),
+    hero:  imgShiftMarathahalli("1.jpg"),
+
+    description: [
+      "An 8,000 sq.ft. lounge bar in Marathahalli, Bengaluru, arranged as a tall, light-filled room with a mezzanine and wide views over the city.",
+      "Woven pendant lamps, terracotta-toned walls and arches, cane-sided seating and terrazzo floors bring warmth to the steel and glass shell.",
+    ],
+
+    images: [
+      { src: imgShiftMarathahalli("1.jpg"), orientation: "landscape" },
+      { src: imgShiftMarathahalli("2.jpg"), orientation: "landscape" },
+      { src: imgShiftMarathahalli("3.jpg"), orientation: "portrait", layout: "trio" },
+      { src: imgShiftMarathahalli("4.jpg"), orientation: "portrait" },
+      { src: imgShiftMarathahalli("5.jpg"), orientation: "portrait" },
+      { src: imgShiftMarathahalli("6.jpg"), orientation: "landscape" },
+      { src: imgShiftMarathahalli("7.jpg"), orientation: "landscape" },
+      { src: imgShiftMarathahalli("8.jpg"), orientation: "landscape" },
+    ],
+  },
+  {
+    slug: "shift-lounge-electronic-city",
+    index: "16",
+    title: "Shift Lounge, Electronic City",
+    category: "Interiors",
+    location: "Bengaluru",
+    year: "—",
+    size: "4,500 sq ft",
+    aspect: "landscape",
+    bg: "bg-stone-200",
+    color: "#e7e5e4",
+
+    cover: imgShiftElectronicCity("1.jpg"),
+    hero:  imgShiftElectronicCity("1.jpg"),
+    heroPositionMobile: "80% center",
+
+    description: [
+      "A 4,500 sq.ft. lounge bar in Electronic City, Bengaluru, planned across several levels around a double-height bar.",
+      "Tall cane screens, sculptural wicker lights, arched openings and patterned floors give each area its own character, with planting threaded through the seating.",
+    ],
+
+    images: [
+      { src: imgShiftElectronicCity("1.jpg"), orientation: "landscape" },
+      { src: imgShiftElectronicCity("2.jpg"), orientation: "landscape" },
+      { src: imgShiftElectronicCity("3.jpg"), orientation: "landscape" },
+      { src: imgShiftElectronicCity("4.jpg"), orientation: "landscape" },
+      { src: imgShiftElectronicCity("5.jpg"), orientation: "landscape" },
+      { src: imgShiftElectronicCity("6.jpg"), orientation: "landscape" },
+      { src: imgShiftElectronicCity("7.jpg"), orientation: "landscape" },
+    ],
+  },
+  {
+    slug: "koramangala-fnb",
+    index: "17",
+    title: "Koramangala F&B",
+    framed: true,
+    category: "Architecture",
+    location: "Bengaluru",
+    year: "—",
+    size: "6,600 sq ft",
+    aspect: "landscape",
+    bg: "bg-rose-50",
+    color: "#fff1f2",
+
+    cover: imgKoramangala("1.jpg"),
+    coverPosition: "center 30%",
+    hero:  imgKoramangala("1.jpg"),
+    heroPosition: "center 30%",
+
+    description: [
+      "A 6,600 sq.ft. food and beverage building in Koramangala, Bengaluru, stacked as open floors with balconies and terraces facing the street.",
+      "A textured terracotta screen wraps the upper level, a mature tree rises alongside the facade, and an external spiral stair connects the entrance to the floor above.",
+    ],
+
+    images: [
+      { src: imgKoramangala("1.jpg"), orientation: "landscape", aspect: "1/1" },
+      { src: imgKoramangala("2.jpg"), orientation: "landscape", aspect: "767/682" },
+    ],
+  },
+  {
+    slug: "hemnil-tiles-studio",
+    index: "18",
+    title: "Hemnil Tiles Studio",
+    category: "Architecture",
+    location: "Bengaluru",
+    year: "—",
+    size: "11,000 sq ft",
+    aspect: "landscape",
+    bg: "bg-neutral-200",
+    color: "#e5e5e5",
+
+    cover: imgHemnil("1.jpg"),
+    hero:  imgHemnil("1.jpg"),
+
+    description: [
+      "An 11,000 sq.ft. tiles and sanitaryware showroom in Kumara Park, Bengaluru, expressed as a tall, largely solid concrete-textured facade.",
+      "A rust-toned line traces its way up from the entrance, framing deep openings, with trailing planting softening the upper levels.",
+    ],
+
+    images: [
+      { src: imgHemnil("1.jpg"), orientation: "landscape", aspect: "4/3" },
+      { src: imgHemnil("2.jpg"), orientation: "landscape", aspect: "3466/2880" },
     ],
   },
 ];
