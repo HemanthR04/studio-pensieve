@@ -317,8 +317,8 @@ export default function ProjectPageClient({ project }: { project: Project }) {
   return (
     <>
     {project.framed && (
-      /* Desktop-only single screen: low-resolution renders side by side, no scrolling */
-      <div className="hidden md:flex h-dvh flex-col gap-6 overflow-hidden bg-[#faf9f7] px-14 py-7">
+      /* Single screen, only where it is wide and tall enough: low-resolution renders side by side, no scrolling */
+      <div className="hidden [@media(min-width:1024px)_and_(min-height:600px)]:flex h-dvh flex-col gap-6 overflow-hidden bg-[#faf9f7] px-14 py-7">
         <div className="flex items-center justify-between gap-6">
           <h1 className="font-display text-3xl font-medium leading-tight">{project.title}</h1>
           <button
@@ -365,7 +365,7 @@ export default function ProjectPageClient({ project }: { project: Project }) {
       </div>
     )}
 
-    <div className={`bg-[#faf9f7] min-h-screen${project.framed ? " md:hidden" : ""}`}>
+    <div className={`bg-[#faf9f7] min-h-screen${project.framed ? " [@media(min-width:1024px)_and_(min-height:600px)]:hidden" : ""}`}>
       <ScrollProgress />
 
       {/* ── Hero ──────────────────────────────────────────────────── */}
